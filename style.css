@@ -239,7 +239,7 @@ body{background:#ECEAE3}
 /* units tab */
 .modes{display:flex;gap:0;margin-top:18px}.modes button{background:#fff;color:#161817;border:1px solid #CDD0CA;padding:12px 26px;font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .modes button.on{background:#161817;color:#fff;border-color:#161817}
-.card.apt{grid-template-columns:1.6fr 1.1fr}.card.apt .rent{grid-column:1/-1}
+.card.apt{grid-template-columns:1.6fr 1.05fr minmax(250px,.8fr)}.card.apt .rent{grid-column:1/-1}
 .card.apt .main img{object-fit:cover}
 .card.apt .main{max-height:560px;overflow:hidden}.card.apt .main img{width:100%;height:560px;object-fit:cover;object-position:50% 38%}
 .card.apt .subs,.card.apt .subs figure{min-height:360px}
@@ -247,3 +247,5 @@ body{background:#ECEAE3}
 .card.apt .ph{position:relative}.card.apt .ph>.dv{right:12px;bottom:12px}
 .aptph{flex-direction:column;justify-content:flex-end;gap:10px;min-height:420px;background:linear-gradient(160deg,#E9E5DC,#D9D3C6)!important}.aptph span{font-size:44px!important;color:#161817!important;letter-spacing:.02em}.aptph em{font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6b6a63}
 .aptph{min-height:340px!important;align-items:flex-start!important;padding:28px!important}.aptph span{font-size:38px!important}
+
+@media(max-width:1000px){.card.apt{grid-template-columns:1fr 1fr}.card.apt .ph{grid-column:1/-1}.card.apt .side{grid-column:1/-1;border-left:0;border-top:1px solid #CDD0CA}}@media(max-width:640px){.card.apt{grid-template-columns:1fr}}

@@ -16,11 +16,11 @@ for o in O:
     o['ll']=tuple(o['ll'])
     o['rent']=tuple(o['rent']) if o.get('rent') else None
 REG={'south':'South Brisbane','west':'West Brisbane','north':'North Brisbane','coast':'Sunshine Coast'}
-W,H=400,780
+W,H=400,880
 def P(lat,lon): return ((lon-152.45)*340,(-26.05-lat)*410)
-coast=[(-26.05,153.10),(-26.39,153.09),(-26.65,153.10),(-26.80,153.13),(-26.95,153.12),(-27.08,153.08),(-27.20,153.09),(-27.23,153.12),(-27.30,153.07),(-27.38,153.15),(-27.50,153.30),(-27.62,153.35),(-27.80,153.40),(-27.95,153.43)]
+coast=[(-26.05,153.10),(-26.39,153.09),(-26.65,153.10),(-26.80,153.13),(-26.95,153.12),(-27.08,153.08),(-27.20,153.09),(-27.23,153.12),(-27.30,153.07),(-27.38,153.15),(-27.50,153.30),(-27.62,153.35),(-27.80,153.40),(-27.95,153.43),(-28.10,153.46)]
 cp=[P(*c) for c in coast]
-land='M-110,'+f'{P(-26.05,0)[1]:.0f}'+' L'+' L'.join(f'{x:.0f},{y:.0f}' for x,y in cp)+f' L-110,{P(-27.95,0)[1]:.0f} Z'
+land='M-110,'+f'{P(-26.05,0)[1]:.0f}'+' L'+' L'.join(f'{x:.0f},{y:.0f}' for x,y in cp)+f' L-110,{P(-28.10,0)[1]:.0f} Z'
 river='M'+' L'.join(f'{x:.0f},{y:.0f}' for x,y in [P(-27.50,152.95),P(-27.47,153.03),P(-27.42,153.12),P(-27.38,153.15)])
 OVDEF='<defs><pattern id="gr" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#2a2e2c" stroke-width="1"/></pattern><filter id="gl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
 LBL={'burpengary':(256,392,'start',True),'lilywood':(256,424,'start',True),'morayfield':(256,456,'start',True),'durack':(256,612,'start',True),'greenbank':(256,640,'start',True),'parkridge':(256,668,'start',True),'loganreserve':(256,696,'start',True),'yarrabilba':(256,724,'start',True),'ripley':(105,668,'end',False),'gympie':(89,61,'start',False),'terrace':(228,312,'start',False),'fernvale':(85,574,'start',False),'joyner':(191,504,'start',False),'taigum':(256,520,'start',True),'morayfield2':(256,488,'start',True),'heathwood':(256,752,'start',True),'warner':(140,500,'end',False),'pimpama':(256,780,'start',True),'doolandella':(150,640,'end',False),'southripley':(100,728,'end',False),'chambersflat':(168,698,'end',False),'bridgeman':(256,552,'start',True),'boondall':(194,539,'end',False)}
@@ -50,6 +50,10 @@ def mapsvg(o=None,overview=False):
             s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#E65F19" opacity=".18"/><circle cx="{x:.0f}" cy="{y:.0f}" r="6.5" fill="#E65F19"/><text x="{x+12:.0f}" y="{y+4:.0f}" fill="#111" font-size="18" letter-spacing="1.5" font-weight="700">{p["suburb"].upper()}</text>'
         else:
             s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="#9aa3a9"/>'
+    if o is not None and not overview and o not in O:
+        x,y=P(*o['ll']);an='start';tx=x+12
+        if x+12+len(o['suburb'])*13>W: an='end';tx=x-12
+        s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#E65F19" opacity=".18"/><circle cx="{x:.0f}" cy="{y:.0f}" r="6.5" fill="#E65F19"/><text x="{tx:.0f}" y="{y+4:.0f}" text-anchor="{an}" fill="#111" font-size="18" letter-spacing="1.5" font-weight="700">{o["suburb"].upper()}</text>'
     s+='</svg>'
     return s
 def OVLH():
@@ -99,26 +103,26 @@ def card(o):
 cards=''.join(card(o) for o in O)
 
 UNITS=[
- dict(id='s_1b',name='1 Bedroom Apartment',price=681500,b=1,ba=1,c=0,rent=[630, 680],yld='4.8% – 5.2%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s1.jpg',dev='W',
+ dict(id='s_1b',suburb='Wooloowin',pc='4030',ll=(-27.4235, 153.0535),name='1 Bedroom Apartment',price=681500,b=1,ba=1,c=0,rent=[630, 680],yld='4.8% – 5.2%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s1.jpg',dev='W',
   cells=[('Internal area', '52 m²'), ('Balcony', '10 m²'), ('Total area', '62 m²'), ('Car park', 'Optional'), ('Status', 'Off the plan'), ('Est. gross yield', '4.8% – 5.2%')],
   pts=['Efficient one-bedroom layout with private balcony', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
- dict(id='s_1bm',name='1 Bedroom + Multi-Purpose Room',price=831000,b=1,ba=1,c=1,rent=[750, 800],yld='4.7% – 5.0%',img='w_s.jpg',interior='i_s_pool.jpg',plan='p_s1mpr.jpg',dev='W',
+ dict(id='s_1bm',suburb='Wooloowin',pc='4030',ll=(-27.4235, 153.0535),name='1 Bedroom + Multi-Purpose Room',price=831000,b=1,ba=1,c=1,rent=[750, 800],yld='4.7% – 5.0%',img='w_s.jpg',interior='i_s_pool.jpg',plan='p_s1mpr.jpg',dev='W',
   cells=[('Internal area', '60 m²'), ('Balcony', '10 m²'), ('Total area', '70 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.7% – 5.0%')],
   pts=['Extra multi-purpose room, ideal as a home office', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
- dict(id='s_2b1',name='2 Bedroom Apartment',price=951000,b=2,ba=1,c=1,rent=[800, 850],yld='4.4% – 4.7%',img='w_s.jpg',interior='i_s_view.jpg',plan='p_s2b1.jpg',dev='W',
+ dict(id='s_2b1',suburb='Wooloowin',pc='4030',ll=(-27.4235, 153.0535),name='2 Bedroom Apartment',price=951000,b=2,ba=1,c=1,rent=[800, 850],yld='4.4% – 4.7%',img='w_s.jpg',interior='i_s_view.jpg',plan='p_s2b1.jpg',dev='W',
   cells=[('Internal area', '70 m²'), ('Balcony', '17 m²'), ('Total area', '87 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.4% – 4.7%')],
   pts=['Two bedrooms with generous 17 m² balcony', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
- dict(id='s_2b2',name='2 Bedroom, 2 Bathroom Apartment',price=1080000,b=2,ba=2,c=1,rent=[875, 925],yld='4.2% – 4.5%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s2b2.jpg',dev='W',
+ dict(id='s_2b2',suburb='Wooloowin',pc='4030',ll=(-27.4235, 153.0535),name='2 Bedroom, 2 Bathroom Apartment',price=1080000,b=2,ba=2,c=1,rent=[875, 925],yld='4.2% – 4.5%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s2b2.jpg',dev='W',
   cells=[('Internal area', '80 m²'), ('Balcony', '15 m²'), ('Total area', '95 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.2% – 4.5%')],
   pts=['Master with walk-in robe and ensuite', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
- dict(id='r_2b',name='2 Bedroom + Multi-Purpose Room',price=1195000,b=2,ba=2,c=2,rent=[850, 850],yld='3.7%',img='w_r.jpg',interior='i_r_living.jpg',plan='p_r2.jpg',dev='R',
+ dict(id='r_2b',suburb='Stafford',pc='4053',ll=(-27.4115, 153.0105),name='2 Bedroom + Multi-Purpose Room',price=1195000,b=2,ba=2,c=2,rent=[850, 850],yld='3.7%',img='w_r.jpg',interior='i_r_living.jpg',plan='p_r2.jpg',dev='R',
   cells=[('Internal area', '80 m²'), ('Balcony / courtyard', '17 m²'), ('Total area', '97 m²'), ('Car spaces', '2'), ('Completion', 'Q3 2027'), ('Est. gross yield', '3.7%')],
   pts=['Two bedrooms plus a flexible multi-purpose room', 'Miele appliances, stone benchtops and engineered timber flooring', 'Ducted air conditioning, double-glazed windows, 2.7 m ceilings', 'Two car spaces, private balcony or courtyard', 'Boutique collection of just 60 residences with pool, spa and BBQ area']),
- dict(id='r_3b',name='3 Bedroom + Multi-Purpose Room',price=1395000,b=3,ba=2,c=2,rent=[1000, 1100],yld='3.7% – 4.1%',img='w_r.jpg',interior='i_r_pool.jpg',plan='p_r3.jpg',dev='R',
+ dict(id='r_3b',suburb='Stafford',pc='4053',ll=(-27.4115, 153.0105),name='3 Bedroom + Multi-Purpose Room',price=1395000,b=3,ba=2,c=2,rent=[1000, 1100],yld='3.7% – 4.1%',img='w_r.jpg',interior='i_r_pool.jpg',plan='p_r3.jpg',dev='R',
   cells=[('Internal area', '97 m²'), ('Balcony / courtyard', '13 m²'), ('Total area', '110 m²'), ('Car spaces', '2'), ('Completion', 'Q3 2027'), ('Est. gross yield', '3.7% – 4.1%')],
   pts=['Three bedrooms plus a flexible multi-purpose room', 'Miele appliances, stone benchtops and engineered timber flooring', 'Ducted air conditioning, double-glazed windows, 2.7 m ceilings', 'Two car spaces, private balcony or courtyard', 'Boutique collection of just 60 residences with pool, spa and BBQ area']),
- dict(id='apt2',name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
- dict(id='apt3',name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
+ dict(id='apt2',suburb='Southport',pc='4215',ll=(-27.967, 153.413),name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
+ dict(id='apt3',suburb='Southport',pc='4215',ll=(-27.967, 153.413),name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
 ]
 def ucard(u):
     if u.get('rent'):
@@ -133,10 +137,12 @@ def ucard(u):
         ph='<div class="noimg aptph"><span>New build</span><em>Renders and floor plans on request</em></div>'
     else:
       ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New apartment building, illustrative" loading="lazy"></div><div class="subs"><figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Apartment interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure><figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Apartment floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure></div></div>'
-    return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div>{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div>
+    d=km(CBD,u['ll']);gm=f'https://www.google.com/maps/search/?api=1&query={u["suburb"]}+QLD+{u["pc"]}'
+    side=f'<div class="side"><div class="pn on"><div class="mw">{mapsvg(u)}{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div><div class="mcap"><span>About {d:.0f} km from Brisbane CBD (straight line)</span><a href="{gm}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div>'
+    return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div></div>
 <div class="body"><div class="top"><div class="pr"><b>From {m(u["price"])}</b><span>Apartment</span></div><div><div class="reg">New build · Units</div><h3>{u["name"]}</h3></div></div>
 <div class="chips">{chips}</div><div class="grid">{cellh}</div><ul>{"".join(f"<li>{p}</li>" for p in u["pts"])}</ul></div>
-{rent}</article>'''
+{side}{rent}</article>'''
 ucards=''.join(ucard(u) for u in UNITS)
 CSS=open('style.css').read()
 TEAM=[('Maiya Kim', 'Principal', '0406 839 130', 'maiya_kim'), ('Mustafa Aydemir', 'Real Estate Agent', '0403 577 928', 'mustafa_aydemir'), ('Elena Dzu', 'Real Estate Agent', '0434 313 462', 'elena_dzu'), ('Amritpal Singh', 'Real Estate Agent', '0450 467 007', 'amritpal_singh'), ('Zhanna Kotelnikova', 'Real Estate Agent', '0432 353 992', 'zhanna_kotelnikova'), ('Bill Filipou', 'Business Development Manager', '0413 909 997', 'bill_filipou'), ('Anastasia Ziyatova', 'Real Estate Agent', '0430 048 511', 'anastasia_ziyatova'), ('Askat Djubaev', 'Project Manager', '0426 419 973', 'askat_djubaev'), ('Jasmine Jiang', 'Consultant', '0406 857 993', 'jasmine_jiang')]
