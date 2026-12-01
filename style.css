@@ -244,3 +244,6 @@ body{background:#ECEAE3}
 .card.apt .main{max-height:560px;overflow:hidden}.card.apt .main img{width:100%;height:560px;object-fit:cover;object-position:50% 38%}
 .card.apt .subs,.card.apt .subs figure{min-height:360px}
 .card.apt .subs .pf img{padding:60px 8px 8px;object-fit:contain}
+.card.apt .ph{position:relative}.card.apt .ph>.dv{right:12px;bottom:12px}
+.aptph{flex-direction:column;justify-content:flex-end;gap:10px;min-height:420px;background:linear-gradient(160deg,#E9E5DC,#D9D3C6)!important}.aptph span{font-size:44px!important;color:#161817!important;letter-spacing:.02em}.aptph em{font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6b6a63}
+.aptph{min-height:340px!important;align-items:flex-start!important;padding:28px!important}.aptph span{font-size:38px!important}

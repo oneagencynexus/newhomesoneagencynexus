@@ -99,17 +99,26 @@ def card(o):
 cards=''.join(card(o) for o in O)
 
 UNITS=[
+ dict(id='apt_w',name='2 Bedroom Apartment',price=1226000,b=2,ba=None,c=None,rent=None,img=None,dev='W',
+  cells=[('Bedrooms','2'),('Status','Under construction'),('Availability','Final 2-bed released'),('To train station','400 m'),('Private parkland','4,000 m²'),('Est. gross yield','On request')],
+  pts=['Boutique collection, 1 and 3 bedroom residences sold out','Stone benchtops and engineered timber flooring','Ducted air conditioning in bedrooms and living areas','Private balconies or courtyards, city skyline views from select homes','Rooftop terrace with BBQ and dining, pool and fireplace lounge']),
  dict(id='apt2',name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
  dict(id='apt3',name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
 ]
 def ucard(u):
-    a,b=u['rent']
-    rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52)} – {m(b*52)}</b><span>per year, gross</span></div><div><b>${a:,} – ${b:,}</b><span>per week</span></div><div><b>4.5% – 5.0%</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
-    chips=f'<span>{u["b"]} bed</span><span>{u["ba"]} bath</span><span>{u["c"]} car</span>'
-    cells=[('Internal area',f'{u["inn"]} m²'),('Balcony',f'{u["bal"]} m²'),('Total area',f'{u["tot"]} m²'),('Completion','Early 2028'),('Status','Under construction'),('Est. gross yield','4.5–5.0%')]
+    if u.get('rent'):
+        a,b=u['rent']
+        rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52)} – {m(b*52)}</b><span>per year, gross</span></div><div><b>${a:,} – ${b:,}</b><span>per week</span></div><div><b>4.5% – 5.0%</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
+    else:
+        rent=f'<div class="rent"><div class="rl">Potential rental income</div><div class="rg"><div><b>Appraisal on request</b><span>ask your agent</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
+    chips=f'<span>{u["b"]} bed</span>'+(f'<span>{u["ba"]} bath</span>' if u.get('ba') else '')+(f'<span>{u["c"]} car</span>' if u.get('c') else '')
+    cells=u.get('cells') or [('Internal area',f'{u["inn"]} m²'),('Balcony',f'{u["bal"]} m²'),('Total area',f'{u["tot"]} m²'),('Completion','Early 2028'),('Status','Under construction'),('Est. gross yield','4.5–5.0%')]
     cellh=''.join(f'<div class="c"><span>{x}</span><b>{y}</b></div>' for x,y in cells)
-    ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New apartment building, illustrative" loading="lazy"></div><div class="subs"><figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Apartment interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure><figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Apartment floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure></div></div>'
-    return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div></div>
+    if not u.get('img'):
+        ph='<div class="noimg aptph"><span>New build</span><em>Renders and floor plans on request</em></div>'
+    else:
+      ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New apartment building, illustrative" loading="lazy"></div><div class="subs"><figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Apartment interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure><figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Apartment floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure></div></div>'
+    return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div>{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div>
 <div class="body"><div class="top"><div class="pr"><b>From {m(u["price"])}</b><span>Apartment</span></div><div><div class="reg">New build · Units</div><h3>{u["name"]}</h3></div></div>
 <div class="chips">{chips}</div><div class="grid">{cellh}</div><ul>{"".join(f"<li>{p}</li>" for p in u["pts"])}</ul></div>
 {rent}</article>'''
