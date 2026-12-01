@@ -99,19 +99,25 @@ def card(o):
 cards=''.join(card(o) for o in O)
 
 UNITS=[
- dict(id='apt_w1',name='1 Bedroom Apartment + MPR',price=670000,b=1,ba=None,c=None,rent=None,img=None,dev='W',
-  cells=[('Bedrooms','1 + MPR'),('Level','Ground floor'),('Outdoor','Private courtyard'),('Status','Under construction'),('To train station','400 m'),('Est. gross yield','On request')],
-  pts=['Open-plan kitchen, living and dining with ducted air conditioning','Multi-purpose room, ideal for a home office or media room','Designer kitchen with Bosch appliances and stone benchtops','Shared rooftop terrace with pool, dining and city views','Access to residents-only recreation centre and parkland']),
- dict(id='apt_w',name='2 Bedroom Apartment',price=949000,b=2,ba=2,c=1,rent=None,img=None,dev='W',
-  cells=[('Bedrooms','2'),('Status','Under construction'),('Availability','Final 2-bed released'),('To train station','400 m'),('Private parkland','4,000 m²'),('Est. gross yield','On request')],
-  pts=['Boutique collection, 1 and 3 bedroom residences sold out','Stone benchtops and engineered timber flooring','Ducted air conditioning in bedrooms and living areas','Private balconies or courtyards, city skyline views from select homes','Rooftop terrace with BBQ and dining, pool and fireplace lounge']),
+ dict(id='s_1b',name='1 Bedroom Apartment',price=681500,b=1,ba=1,c=0,rent=[630, 680],yld='4.8% – 5.2%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s1.jpg',dev='W',
+  cells=[('Internal area', '52 m²'), ('Balcony', '10 m²'), ('Total area', '62 m²'), ('Car park', 'Optional'), ('Status', 'Off the plan'), ('Est. gross yield', '4.8% – 5.2%')],
+  pts=['Efficient one-bedroom layout with private balcony', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
+ dict(id='s_1bm',name='1 Bedroom + Multi-Purpose Room',price=831000,b=1,ba=1,c=1,rent=[750, 800],yld='4.7% – 5.0%',img='w_s.jpg',interior='i_s_pool.jpg',plan='p_s1mpr.jpg',dev='W',
+  cells=[('Internal area', '60 m²'), ('Balcony', '10 m²'), ('Total area', '70 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.7% – 5.0%')],
+  pts=['Extra multi-purpose room, ideal as a home office', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
+ dict(id='s_2b1',name='2 Bedroom Apartment',price=951000,b=2,ba=1,c=1,rent=[800, 850],yld='4.4% – 4.7%',img='w_s.jpg',interior='i_s_view.jpg',plan='p_s2b1.jpg',dev='W',
+  cells=[('Internal area', '70 m²'), ('Balcony', '17 m²'), ('Total area', '87 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.4% – 4.7%')],
+  pts=['Two bedrooms with generous 17 m² balcony', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
+ dict(id='s_2b2',name='2 Bedroom, 2 Bathroom Apartment',price=1080000,b=2,ba=2,c=1,rent=[875, 925],yld='4.2% – 4.5%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s2b2.jpg',dev='W',
+  cells=[('Internal area', '80 m²'), ('Balcony', '15 m²'), ('Total area', '95 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.2% – 4.5%')],
+  pts=['Master with walk-in robe and ensuite', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
  dict(id='apt2',name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
  dict(id='apt3',name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
 ]
 def ucard(u):
     if u.get('rent'):
         a,b=u['rent']
-        rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52)} – {m(b*52)}</b><span>per year, gross</span></div><div><b>${a:,} – ${b:,}</b><span>per week</span></div><div><b>4.5% – 5.0%</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
+        rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52)} – {m(b*52)}</b><span>per year, gross</span></div><div><b>${a:,} – ${b:,}</b><span>per week</span></div><div><b>{u.get('yld','4.5% – 5.0%')}</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
     else:
         rent=f'<div class="rent"><div class="rl">Potential rental income</div><div class="rg"><div><b>Appraisal on request</b><span>ask your agent</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
     chips=f'<span>{u["b"]} bed</span>'+(f'<span>{u["ba"]} bath</span>' if u.get('ba') else '')+(f'<span>{u["c"]} car</span>' if u.get('c') else '')
