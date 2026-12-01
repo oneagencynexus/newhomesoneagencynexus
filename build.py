@@ -53,7 +53,7 @@ def mapsvg(o=None,overview=False):
     if o is not None and not overview and o not in O:
         x,y=P(*o['ll']);an='start';tx=x+12
         if x+12+len(o['suburb'])*13>W: an='end';tx=x-12
-        s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#E65F19" opacity=".18"/><circle cx="{x:.0f}" cy="{y:.0f}" r="6.5" fill="#E65F19"/><text x="{tx:.0f}" y="{y+4:.0f}" text-anchor="{an}" fill="#111" font-size="18" letter-spacing="1.5" font-weight="700">{o["suburb"].upper()}</text>'
+        s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#E65F19" opacity=".18"/><circle cx="{x:.0f}" cy="{y:.0f}" r="6.5" fill="#E65F19"/><text x="{tx:.0f}" y="{y+4:.0f}" text-anchor="{an}" fill="#111" font-size="18" letter-spacing="1.5" font-weight="700">{o["suburb"].upper()}</text>'+(f'<text x="{tx:.0f}" y="{y+24:.0f}" text-anchor="{an}" fill="#E65F19" font-size="14" letter-spacing="2.5" font-weight="600">{o["area"].upper()}</text>' if o.get('area') else '')
     s+='</svg>'
     return s
 def OVLH():
@@ -121,8 +121,8 @@ UNITS=[
  dict(id='r_3b',suburb='Stafford',pc='4053',ll=(-27.4115, 153.0105),name='3 Bedroom + Multi-Purpose Room',price=1395000,b=3,ba=2,c=2,rent=[1000, 1100],yld='3.7% – 4.1%',img='w_r.jpg',interior='i_r_pool.jpg',plan='p_r3.jpg',dev='R',
   cells=[('Internal area', '97 m²'), ('Balcony / courtyard', '13 m²'), ('Total area', '110 m²'), ('Car spaces', '2'), ('Completion', 'Q3 2027'), ('Est. gross yield', '3.7% – 4.1%')],
   pts=['Three bedrooms plus a flexible multi-purpose room', 'Miele appliances, stone benchtops and engineered timber flooring', 'Ducted air conditioning, double-glazed windows, 2.7 m ceilings', 'Two car spaces, private balcony or courtyard', 'Boutique collection of just 60 residences with pool, spa and BBQ area']),
- dict(id='apt2',suburb='Southport',pc='4215',ll=(-27.967, 153.413),name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
- dict(id='apt3',suburb='Southport',pc='4215',ll=(-27.967, 153.413),name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
+ dict(id='apt2',suburb='Southport',area='Gold Coast',pc='4215',ll=(-27.967, 153.413),name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
+ dict(id='apt3',suburb='Southport',area='Gold Coast',pc='4215',ll=(-27.967, 153.413),name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
 ]
 def ucard(u):
     if u.get('rent'):
@@ -137,8 +137,8 @@ def ucard(u):
         ph='<div class="noimg aptph"><span>New build</span><em>Renders and floor plans on request</em></div>'
     else:
       ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New apartment building, illustrative" loading="lazy"></div><div class="subs"><figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Apartment interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure><figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Apartment floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure></div></div>'
-    d=km(CBD,u['ll']);gm=f'https://www.google.com/maps/search/?api=1&query={u["suburb"]}+QLD+{u["pc"]}'
-    side=f'<div class="side"><div class="pn on"><div class="mw">{mapsvg(u)}{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div><div class="mcap"><span>About {d:.0f} km from Brisbane CBD (straight line)</span><a href="{gm}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div>'
+    d=km(CBD,u['ll']);gm=f'https://www.google.com/maps/search/?api=1&query={u["suburb"]}{"+"+u["area"].replace(" ","+") if u.get("area") else ""}+QLD+{u["pc"]}'
+    side=f'<div class="side"><div class="pn on"><div class="mw">{mapsvg(u)}{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div><div class="mcap"><span>{(u["area"]+" · ") if u.get("area") else ""}About {d:.0f} km from Brisbane CBD (straight line)</span><a href="{gm}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div>'
     return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div></div>
 <div class="body"><div class="top"><div class="pr"><b>From {m(u["price"])}</b><span>Apartment</span></div><div><div class="reg">New build · Units</div><h3>{u["name"]}</h3></div></div>
 <div class="chips">{chips}</div><div class="grid">{cellh}</div><ul>{"".join(f"<li>{p}</li>" for p in u["pts"])}</ul></div>
