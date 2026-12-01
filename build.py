@@ -99,7 +99,10 @@ def card(o):
 cards=''.join(card(o) for o in O)
 
 UNITS=[
- dict(id='apt_w',name='2 Bedroom Apartment',price=1226000,b=2,ba=None,c=None,rent=None,img=None,dev='W',
+ dict(id='apt_w1',name='1 Bedroom Apartment + MPR',price=670000,b=1,ba=None,c=None,rent=None,img=None,dev='W',
+  cells=[('Bedrooms','1 + MPR'),('Level','Ground floor'),('Outdoor','Private courtyard'),('Status','Under construction'),('To train station','400 m'),('Est. gross yield','On request')],
+  pts=['Open-plan kitchen, living and dining with ducted air conditioning','Multi-purpose room, ideal for a home office or media room','Designer kitchen with Bosch appliances and stone benchtops','Shared rooftop terrace with pool, dining and city views','Access to residents-only recreation centre and parkland']),
+ dict(id='apt_w',name='2 Bedroom Apartment',price=949000,b=2,ba=2,c=1,rent=None,img=None,dev='W',
   cells=[('Bedrooms','2'),('Status','Under construction'),('Availability','Final 2-bed released'),('To train station','400 m'),('Private parkland','4,000 m²'),('Est. gross yield','On request')],
   pts=['Boutique collection, 1 and 3 bedroom residences sold out','Stone benchtops and engineered timber flooring','Ducted air conditioning in bedrooms and living areas','Private balconies or courtyards, city skyline views from select homes','Rooftop terrace with BBQ and dining, pool and fireplace lounge']),
  dict(id='apt2',name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
