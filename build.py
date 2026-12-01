@@ -111,13 +111,19 @@ UNITS=[
  dict(id='s_2b2',name='2 Bedroom, 2 Bathroom Apartment',price=1080000,b=2,ba=2,c=1,rent=[875, 925],yld='4.2% – 4.5%',img='w_s.jpg',interior='i_s_living.jpg',plan='p_s2b2.jpg',dev='W',
   cells=[('Internal area', '80 m²'), ('Balcony', '15 m²'), ('Total area', '95 m²'), ('Car park', '1'), ('Status', 'Off the plan'), ('Est. gross yield', '4.2% – 4.5%')],
   pts=['Master with walk-in robe and ensuite', 'Ducted air conditioning and ceilings up to 2.7 m', 'Stone to kitchens and bathrooms, engineered timber flooring', 'Rooftop pool and gardens, residents’ gym, wellness level and dining areas', 'Landscaped podium gardens, final apartment release in the masterplan']),
+ dict(id='r_2b',name='2 Bedroom + Multi-Purpose Room',price=1195000,b=2,ba=2,c=2,rent=[850, 850],yld='3.7%',img='w_r.jpg',interior='i_r_living.jpg',plan='p_r2.jpg',dev='R',
+  cells=[('Internal area', '80 m²'), ('Balcony / courtyard', '17 m²'), ('Total area', '97 m²'), ('Car spaces', '2'), ('Completion', 'Q3 2027'), ('Est. gross yield', '3.7%')],
+  pts=['Two bedrooms plus a flexible multi-purpose room', 'Miele appliances, stone benchtops and engineered timber flooring', 'Ducted air conditioning, double-glazed windows, 2.7 m ceilings', 'Two car spaces, private balcony or courtyard', 'Boutique collection of just 60 residences with pool, spa and BBQ area']),
+ dict(id='r_3b',name='3 Bedroom + Multi-Purpose Room',price=1395000,b=3,ba=2,c=2,rent=[1000, 1100],yld='3.7% – 4.1%',img='w_r.jpg',interior='i_r_pool.jpg',plan='p_r3.jpg',dev='R',
+  cells=[('Internal area', '97 m²'), ('Balcony / courtyard', '13 m²'), ('Total area', '110 m²'), ('Car spaces', '2'), ('Completion', 'Q3 2027'), ('Est. gross yield', '3.7% – 4.1%')],
+  pts=['Three bedrooms plus a flexible multi-purpose room', 'Miele appliances, stone benchtops and engineered timber flooring', 'Ducted air conditioning, double-glazed windows, 2.7 m ceilings', 'Two car spaces, private balcony or courtyard', 'Boutique collection of just 60 residences with pool, spa and BBQ area']),
  dict(id='apt2',name='2 Bedroom Apartment',price=957500,b=2,ba=2,c=1,inn=84,bal=16,tot=100,rent=[829,921],img='w_apt_a.jpg',interior='i_apt_a.jpg',plan='p_apt_2.jpg',pts=['Boutique collection of just 35 residences','Solid timber, natural stone and European fixtures','Spacious floor plans with natural light','5% deposit and deposit bonds accepted on the next few sales']),
  dict(id='apt3',name='3 Bedroom Apartment',price=1635000,b=3,ba=2,c=1,inn=112,bal=11,tot=127,rent=[1415,1572],img='w_apt_a.jpg',interior='i_apt_c.jpg',plan='p_apt_3.jpg',pts=['Boutique collection of just 35 residences','Architecturally designed, natural light throughout','Close to light rail, shopping, dining and parklands','5% deposit and deposit bonds accepted on the next few sales']),
 ]
 def ucard(u):
     if u.get('rent'):
         a,b=u['rent']
-        rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52)} – {m(b*52)}</b><span>per year, gross</span></div><div><b>${a:,} – ${b:,}</b><span>per week</span></div><div><b>{u.get('yld','4.5% – 5.0%')}</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
+        rent=f'<div class="rent"><div class="rl">Potential rental income (estimate)</div><div class="rg"><div><b>{m(a*52) if a==b else m(a*52)+' – '+m(b*52)}</b><span>per year, gross</span></div><div><b>{('$'+format(a,',')) if a==b else '$'+format(a,',')+' – $'+format(b,',')}</b><span>per week</span></div><div><b>{u.get('yld','4.5% – 5.0%')}</b><span>gross yield</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
     else:
         rent=f'<div class="rent"><div class="rl">Potential rental income</div><div class="rg"><div><b>Appraisal on request</b><span>ask your agent</span></div></div><img class="rlogo" src="{LWD}" alt="One Agency Nexus"></div>'
     chips=f'<span>{u["b"]} bed</span>'+(f'<span>{u["ba"]} bath</span>' if u.get('ba') else '')+(f'<span>{u["c"]} car</span>' if u.get('c') else '')
