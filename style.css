@@ -249,3 +249,5 @@ body{background:#ECEAE3}
 .aptph{min-height:340px!important;align-items:flex-start!important;padding:28px!important}.aptph span{font-size:38px!important}
 
 @media(max-width:1000px){.card.apt{grid-template-columns:1fr 1fr}.card.apt .ph{grid-column:1/-1}.card.apt .side{grid-column:1/-1;border-left:0;border-top:1px solid #CDD0CA}}@media(max-width:640px){.card.apt{grid-template-columns:1fr}}
+
+footer .ad{margin:10px 0 18px;font-size:14px;letter-spacing:.02em}footer .ad a{color:#E8E6E0;text-decoration:none;border-bottom:1px solid currentColor;opacity:.85}footer .ad a:hover{opacity:1}
