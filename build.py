@@ -132,6 +132,10 @@ UNITS=[
  dict(id='q_3b',suburb='Milton',pc='4064',ll=(-27.47, 153.004),name='3 Bedroom Apartment',price=2583000,b=3,ba=0,c=0,rent=[1300, 1450],yld='2.6% – 2.9%',img='w_q.jpg',interior='i_q_bed.jpg',plan=None,interior2='i_q_roof.jpg',dev='G',
   cells=[('Internal area', 'On request'), ('Balcony', 'On request'), ('Total area', 'On request'), ('Car park', 'On request'), ('Completion', 'Q4 2028'), ('Est. gross yield', '2.6% – 2.9%')],
   pts=['Three bedrooms with generous living and entertaining space', 'Queenslander-inspired balconies with city and river outlooks', 'Rooftop 25 m pool, spa, sauna, cold plunge and gym', 'Private dining and entertaining terraces across about 1,000 m² of rooftop amenity', 'Boutique collection of 130 residences, completion expected Q4 2028']),
+
+ dict(id='pal_4b',kind='Townhouse',suburb='Pallara',pc='4110',ll=(-27.627, 153.0),name='4 Bedroom Townhouse',price=981000,b=4,ba=0,c=2,rent=[750, 800],yld='4.0% – 4.2%',img='w_pal.jpg',interior=None,plan='p_pal.jpg',dev='',
+  cells=[('Bathrooms', '2.5'), ('Car spaces', '2'), ('Levels', '2'), ('Deposit', '5%'), ('Completion', 'Early 2028'), ('Est. gross yield', '4.0% – 4.2%')],
+  pts=['Large 4 bedroom, 2.5 bathroom townhouse with double garage', 'Construction commenced, completion expected early 2028', 'Boutique complex, open to investors and owner-occupiers', 'Popular southern growth corridor, 18 km from the CBD', 'Purchase with just a 5% deposit']),
 ]
 def ucard(u):
     if u.get('rent'):
@@ -145,11 +149,11 @@ def ucard(u):
     if not u.get('img'):
         ph='<div class="noimg aptph"><span>New build</span><em>Renders and floor plans on request</em></div>'
     else:
-      ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New apartment building, illustrative" loading="lazy"></div><div class="subs"><figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Apartment interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure>{(f'<figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Apartment floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure>') if u.get('plan') else (f'<figure class="if"><img class="zm" src="{b64(u["interior2"])}" alt="Residents rooftop, illustrative" loading="lazy"><figcaption>Rooftop · illustrative</figcaption></figure>')}</div></div>'
+      ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New build, illustrative" loading="lazy"></div><div class="subs"{(' style="grid-template-columns:1fr"') if not u.get("interior") else ""}>{(f'<figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure>') if u.get("interior") else ""}{(f'<figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure>') if u.get('plan') else (f'<figure class="if"><img class="zm" src="{b64(u["interior2"])}" alt="Residents rooftop, illustrative" loading="lazy"><figcaption>Rooftop · illustrative</figcaption></figure>')}</div></div>'
     d=km(CBD,u['ll']);gm=f'https://www.google.com/maps/search/?api=1&query={u["suburb"]}{"+"+u["area"].replace(" ","+") if u.get("area") else ""}+QLD+{u["pc"]}'
     side=f'<div class="side"><div class="pn on"><div class="mw">{mapsvg(u)}{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div><div class="mcap"><span>{(u["area"]+" · ") if u.get("area") else ""}About {d:.0f} km from Brisbane CBD (straight line)</span><a href="{gm}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div>'
     return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div></div>
-<div class="body"><div class="top"><div class="pr"><b>From {m(u["price"])}</b><span>Apartment</span></div><div><div class="reg">New build · Units</div><h3>{u["name"]}</h3></div></div>
+<div class="body"><div class="top"><div class="pr"><b>From {m(u["price"])}</b><span>{u.get("kind","Apartment")}</span></div><div><div class="reg">New build · Units</div><h3>{u["name"]}</h3></div></div>
 <div class="chips">{chips}</div><div class="grid">{cellh}</div><ul>{"".join(f"<li>{p}</li>" for p in u["pts"])}</ul></div>
 {side}{rent}</article>'''
 ucards=''.join(ucard(u) for u in UNITS)
