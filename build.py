@@ -136,6 +136,10 @@ UNITS=[
  dict(id='pal_4b',kind='Townhouse',suburb='Pallara',pc='4110',ll=(-27.627, 153.0),name='4 Bedroom Townhouse',price=981000,b=4,ba=0,c=2,rent=[750, 800],yld='4.0% – 4.2%',img='w_pal.jpg',interior=None,plan='p_pal.jpg',dev='',
   cells=[('Bathrooms', '2.5'), ('Car spaces', '2'), ('Levels', '2'), ('Deposit', '5%'), ('Completion', 'Early 2028'), ('Est. gross yield', '4.0% – 4.2%')],
   pts=['Large 4 bedroom, 2.5 bathroom townhouse with double garage', 'Construction commenced, completion expected early 2028', 'Boutique complex, open to investors and owner-occupiers', 'Popular southern growth corridor, 18 km from the CBD', 'Purchase with just a 5% deposit']),
+
+ dict(id='joy_4b',kind='Townhouse',suburb='Joyner',pc='4500',ll=(-27.27, 152.97),name='4 Bedroom Townhouse',price=982000,b=4,ba=0,c=2,rent=[760, 800],yld='4.0% – 4.2%',img='w_joy.jpg',interior='i_joy_kit.jpg',plan=None,interior2='i_joy_bath.jpg',cap2='Bathroom',dev='',
+  cells=[('Bathrooms', '2.5'), ('Car spaces', '2'), ('Levels', '2'), ('Deposit', '5%'), ('Completion', 'Early 2028'), ('Est. gross yield', '4.0% – 4.2%')],
+  pts=['Large 4 bedroom, 2.5 bathroom townhouse with double garage', 'Construction commenced, completion expected early 2028', 'Boutique complex, open to investors and owner-occupiers', 'Low suburb vacancy rate of 0.6%', 'Purchase with just a 5% deposit']),
 ]
 def ucard(u):
     if u.get('rent'):
@@ -149,7 +153,7 @@ def ucard(u):
     if not u.get('img'):
         ph='<div class="noimg aptph"><span>New build</span><em>Renders and floor plans on request</em></div>'
     else:
-      ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New build, illustrative" loading="lazy"></div><div class="subs"{(' style="grid-template-columns:1fr"') if not u.get("interior") else ""}>{(f'<figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure>') if u.get("interior") else ""}{(f'<figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure>') if u.get('plan') else (f'<figure class="if"><img class="zm" src="{b64(u["interior2"])}" alt="Residents rooftop, illustrative" loading="lazy"><figcaption>Rooftop · illustrative</figcaption></figure>')}</div></div>'
+      ph=f'<div class="stack"><div class="main"><img class="zm" src="{b64(u["img"])}" alt="New build, illustrative" loading="lazy"></div><div class="subs"{(' style="grid-template-columns:1fr"') if not u.get("interior") else ""}>{(f'<figure class="if"><img class="zm" src="{b64(u["interior"])}" alt="Interior, illustrative" loading="lazy"><figcaption>Interior · illustrative</figcaption></figure>') if u.get("interior") else ""}{(f'<figure class="pf"><img class="zm" src="{b64(u["plan"])}" alt="Floor plan, indicative" loading="lazy"><figcaption>Floor plan · indicative</figcaption></figure>') if u.get('plan') else (f'<figure class="if"><img class="zm" src="{b64(u["interior2"])}" alt="{u.get('cap2','Rooftop')}, illustrative" loading="lazy"><figcaption>{u.get('cap2','Rooftop')} · illustrative</figcaption></figure>')}</div></div>'
     d=km(CBD,u['ll']);gm=f'https://www.google.com/maps/search/?api=1&query={u["suburb"]}{"+"+u["area"].replace(" ","+") if u.get("area") else ""}+QLD+{u["pc"]}'
     side=f'<div class="side"><div class="pn on"><div class="mw">{mapsvg(u)}{("<span class=\"dv\">"+u["dev"]+"</span>") if u.get("dev") else ""}</div><div class="mcap"><span>{(u["area"]+" · ") if u.get("area") else ""}About {d:.0f} km from Brisbane CBD (straight line)</span><a href="{gm}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div>'
     return f'''<article class="card apt" id="{u["id"]}" data-r="units"><div class="ph">{ph}<div class="badge">Off the plan · New build</div></div>
