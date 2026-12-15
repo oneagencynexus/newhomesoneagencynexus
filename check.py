@@ -15,7 +15,11 @@ for o in data:
     for k in ('img','plan','interior'):
         f=o.get(k) or (f'i_{n}.jpg' if k=='interior' else '')
         if f and not os.path.exists('images/'+f): errs.append(f'{n}: image not found images/{f}')
+    if o.get('status','active')=='active' and not o.get('dev'): print(f'WARN {n}: NO DEVELOPER LETTER (dev) – always set one')
     if not o.get('plan'): print(f'WARN {n}: no floor plan, card shows "Floor plan on request"')
+import re
+for m in re.finditer(r"dict\(id='([^']+)'[^\n]*",open('build.py').read()):
+    if not re.search(r"dev='[A-Z]'",m.group(0)): print(f'WARN unit {m.group(1)}: NO DEVELOPER LETTER (dev) – always set one')
 if errs:
     print('\n'.join(errs));sys.exit(1)
 print('OK',len([o for o in data if o.get("status","active")=="active"]),'active packages')
